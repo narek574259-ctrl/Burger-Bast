@@ -1,1 +1,479 @@
+<!DOCTYPE html>
 
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIZZLE &amp; GRAIN | SMASHED. STACKED. SERVED.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .ember-glow { text-shadow: 0 0 20px rgba(255, 180, 169, 0.4); }
+        .glass-carbon { background: rgba(19, 19, 19, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0e0e0e; }
+        ::-webkit-scrollbar-thumb { background: #353534; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ffb4a9; }
+        .booking-glass {
+            background: linear-gradient(135deg, rgba(32, 31, 31, 0.7), rgba(19, 19, 19, 0.9));
+            border: 1px solid rgba(255, 180, 169, 0.1);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ffb4a9",
+                        "surface": "#131313",
+                        "on-tertiary-container": "#002d45",
+                        "surface-tint": "#ffb4a9",
+                        "surface-dim": "#131313",
+                        "outline": "#ad8882",
+                        "on-primary": "#690001",
+                        "tertiary": "#8ecdff",
+                        "surface-container": "#201f1f",
+                        "on-tertiary": "#00344f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#ffddb4",
+                        "outline-variant": "#5d3f3b",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "on-surface-variant": "#e7bdb7",
+                        "primary-fixed": "#ffdad5",
+                        "secondary": "#ffbd5f",
+                        "surface-container-high": "#2a2a2a",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#5c0001",
+                        "primary-container": "#ff5543",
+                        "on-background": "#e5e2e1",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#ffb4a9",
+                        "surface-bright": "#393939",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-highest": "#353534",
+                        "secondary-container": "#ed9d01",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary": "#452b00",
+                        "background": "#131313"
+                    },
+                    fontFamily: {
+                        "display": ["Bebas Neue"],
+                        "body": ["Inter"]
+                    },
+                    fontSize: {
+                        "display-lg": ["80px", "80px"],
+                        "headline-xl": ["48px", "48px"],
+                        "headline-md": ["24px", "28px"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary overflow-x-hidden">
+<header class="fixed top-0 z-[100] w-full flex justify-between items-center h-20 px-4 md:px-12 transition-all duration-500 bg-surface/80 backdrop-blur-md border-b border-surface-container-highest">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary text-2xl md:hidden" id="mobile-menu-btn">menu</button>
+<span class="font-display text-3xl text-primary tracking-widest">SIZZLE &amp; GRAIN</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-bold text-sm text-secondary tracking-tighter hover:text-primary transition-colors" data-t="nav_home" href="#home">HOME</a>
+<a class="font-bold text-sm text-on-surface tracking-tighter hover:text-primary transition-colors" data-t="nav_tours" href="#tours">TOURS</a>
+<a class="font-bold text-sm text-on-surface tracking-tighter hover:text-primary transition-colors" data-t="nav_gallery" href="#gallery">GALLERY</a>
+<a class="font-bold text-sm text-on-surface tracking-tighter hover:text-primary transition-colors" data-t="nav_story" href="#story">STORY</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="flex gap-1 bg-surface-container-high p-1 rounded-full border border-outline-variant">
+<button class="lang-btn px-2 py-0.5 rounded-full text-[10px] font-bold transition-all bg-primary text-on-primary" data-lang="en">EN</button>
+<button class="lang-btn px-2 py-0.5 rounded-full text-[10px] font-bold transition-all text-on-surface-variant hover:text-on-surface" data-lang="ru">RU</button>
+<button class="lang-btn px-2 py-0.5 rounded-full text-[10px] font-bold transition-all text-on-surface-variant hover:text-on-surface" data-lang="hy">AM</button>
+</div>
+<button class="hidden md:block bg-primary-container text-on-primary-container px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-widest hover:shadow-[0_0_20px_rgba(255,85,67,0.4)] transition-all" data-t="btn_book_tour">BOOK TOUR</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[90vh] flex items-center justify-center overflow-hidden" id="home">
+<div class="absolute inset-0 z-0">
+<img alt="Cinematic grill" class="w-full h-full object-cover brightness-[0.4]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArES3kTaGLs8eNxkHKA003Vr1GIQSGn1MAJ7l1ONv8GoUFqx7__lGTgDiBzWM_roS0RUzDc0e6NgItmCf4oPu8QDX2kruehLekip5jacBu4bA8Gl3dQW2hrJas19nENC9OcuFpHqxxUVibIbhkm2KZRxIW1X_c1N6GYMqLQPkYXk7t9qvqQmn0ad_oX8YZoYSPs_-BN0xk-uns8AYbfq3giZEfz3mkB6J_Kz15c1fBPFVYTgkOhN0Y-HQSu4EoeSrA9dl3gtn141ec"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-4 max-w-4xl">
+<h1 class="font-display text-6xl md:text-display-lg leading-[0.9] mb-6 reveal">
+<span class="block text-primary ember-glow" data-t="hero_title_1">SMASHED.</span>
+<span class="block text-on-surface" data-t="hero_title_2">STACKED.</span>
+<span class="block text-secondary" data-t="hero_title_3">SERVED.</span>
+</h1>
+<p class="text-body-lg text-on-surface-variant max-w-xl mx-auto mb-10 reveal" data-t="hero_sub">
+                Experience high-velocity intensity. Crafted for the flavor-conscious, delivered with industrial precision.
+            </p>
+</div>
+<!-- Flavor Booking Hub -->
+<div class="absolute bottom-10 md:-bottom-12 left-1/2 -translate-x-1/2 w-full max-w-5xl px-4 z-30 reveal">
+<div class="booking-glass rounded-2xl shadow-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-secondary uppercase tracking-[0.2em]" data-t="label_craving">Select Your Craving</label>
+<select class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface py-3 focus:ring-primary">
+<option data-t="opt_signature">Signature Stacks</option>
+<option data-t="opt_sides">Smokey Sides</option>
+<option data-t="opt_grains">Grains &amp; Bowls</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-secondary uppercase tracking-[0.2em]" data-t="label_mission">Mission Type</label>
+<div class="flex bg-surface-container-lowest p-1 rounded-lg border border-outline-variant">
+<button class="flex-1 py-2.5 text-[10px] font-bold bg-primary text-on-primary rounded-md shadow-lg" data-t="btn_delivery">DELIVERY</button>
+<button class="flex-1 py-2.5 text-[10px] font-bold text-on-surface-variant" data-t="btn_pickup">PICKUP</button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-secondary uppercase tracking-[0.2em]" data-t="label_window">Time Window</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface py-2.5 focus:ring-primary" type="time"/>
+</div>
+<button class="w-full bg-primary text-on-primary h-[52px] rounded-lg font-display text-2xl tracking-widest hover:bg-secondary hover:text-on-secondary transition-all active:scale-95" data-t="btn_initiate">
+                    INITIATE FLAVOR
+                </button>
+</div>
+</div>
+</section>
+<!-- Tour Packages (Menu) -->
+<section class="mt-48 px-4 md:px-12 max-w-7xl mx-auto mb-32" id="tours">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+<div class="max-w-2xl">
+<h2 class="font-display text-5xl md:text-headline-xl text-primary uppercase mb-4" data-t="tours_title">Signature Burger Tours</h2>
+<p class="text-on-surface-variant text-lg" data-t="tours_sub">Curated expeditions through the heart of the grill. Choose your itinerary.</p>
+</div>
+<div class="mt-8 md:mt-0 flex gap-4">
+<span class="text-xs font-bold text-outline uppercase tracking-widest" data-t="label_itineraries">3 LIVE EXPEDITIONS</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- OG Tour -->
+<div class="group bg-surface-container rounded-2xl overflow-hidden border border-outline-variant hover:border-primary transition-all duration-500 reveal">
+<div class="relative h-72 overflow-hidden">
+<img alt="The OG" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFvdNkfUjV8tos_jogfTPOEGhweG4L6ogayOAF7JDqlShGA_qCHFfO5fCZ1FWeMXmHzbT1-RtbD-_nz6LJViVsgtf9K1CzVDFXy6uRTNQksTdayuaiXasZQ_rh-R1BDpBFuoXLsoUFohEsG-od54O9n5gTW0TsEQ2GtuHASrjEd5pQCQR6PY3HEJQ00ezetXAa_vEB24_3YZlUr091NI18tUWucCKBNPWOoM05vt4lbsHTZNY05adECJFVpzg67eZNNlGlvvo3qR3A"/>
+<div class="absolute top-4 right-4 bg-secondary text-on-secondary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">SMASHED</div>
+</div>
+<div class="p-8">
+<h3 class="font-display text-3xl text-on-surface mb-3" data-t="tour1_name">THE OG EXPEDITION</h3>
+<p class="text-on-surface-variant text-sm mb-8 leading-relaxed" data-t="tour1_desc">Double 3.5oz wagyu patties, aged reserve cheddar, secret grain reduction, artisan pickles on toasted brioche.</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-display text-3xl">$14.50</span>
+<button class="bg-surface-container-highest px-6 py-2.5 rounded-full text-[10px] font-bold text-on-surface hover:bg-primary hover:text-on-primary transition-all active:scale-95" data-t="btn_book_now">BOOK NOW</button>
+</div>
+</div>
+</div>
+<!-- Grain Master -->
+<div class="group bg-surface-container rounded-2xl overflow-hidden border border-outline-variant hover:border-primary transition-all duration-500 reveal">
+<div class="relative h-72 overflow-hidden">
+<img alt="Grain Master" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsdFgsZWqNOtrLQ4gaZnOM5uPnCVr2tEUO0IwTRE1qaZijKhr-1PkObc51dOcSzDHU1dOZnhavEyLrnvWcdvghCbtWj6A52mNgsGbrHJwBzy0iGqA1wvVjki9jeBCEMECJpCMGf6AJU9heeLUmCGssg8IfMdD0PT2JmpJrKJNIFA6nID-v8Pwi5BuCkaUaoVS6X76TlSl2vjvgqlfuwiQkU-51MyhKcumXb_AkaMdW5n-TKekF6bT6QS5I2aAJlj8tQIbIFohsylPJ"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">STACKED</div>
+</div>
+<div class="p-8">
+<h3 class="font-display text-3xl text-on-surface mb-3" data-t="tour2_name">GRAIN MASTER TOUR</h3>
+<p class="text-on-surface-variant text-sm mb-8 leading-relaxed" data-t="tour2_desc">Ancient grain bun, charred balsamic-infused sweet onions, cave-aged swiss melt, fresh baby arugula.</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-display text-3xl">$16.75</span>
+<button class="bg-surface-container-highest px-6 py-2.5 rounded-full text-[10px] font-bold text-on-surface hover:bg-primary hover:text-on-primary transition-all active:scale-95" data-t="btn_book_now">BOOK NOW</button>
+</div>
+</div>
+</div>
+<!-- Truffle Ember -->
+<div class="group bg-surface-container rounded-2xl overflow-hidden border border-outline-variant hover:border-primary transition-all duration-500 reveal">
+<div class="relative h-72 overflow-hidden">
+<img alt="Truffle Ember" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZkMnk2yFgtve-3inun7IZ3XMZJOjM0brIlMPBILupiqvNIrLxrUaQaT_6iacNlqsR1IvGjszU-jfbqh1CpTwfvbUQwW5BuoR012WuLUamuQQu4kMLPafltjrYR-ZRjAOkPl45WZZe7HhRW1uIz0en1zeF2QALAIByk2DwkEsYz-x17OiElaJT89z7DEYM8U6T1TLQwW6-ePv4a6v5NCSluLM3lkFSbCRrNsRLOwsWrHB7oXYmCXjABy8ApVbbVHxj0ygpTna3FSJJ"/>
+<div class="absolute top-4 right-4 bg-surface-container-highest text-secondary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">LUXURY</div>
+</div>
+<div class="p-8">
+<h3 class="font-display text-3xl text-on-surface mb-3" data-t="tour3_name">TRUFFLE EMBER PASS</h3>
+<p class="text-on-surface-variant text-sm mb-8 leading-relaxed" data-t="tour3_desc">Black winter truffle aioli, sautéed wild mushrooms, hickory-smoked provolone, finished with ember dust.</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-display text-3xl">$19.25</span>
+<button class="bg-surface-container-highest px-6 py-2.5 rounded-full text-[10px] font-bold text-on-surface hover:bg-primary hover:text-on-primary transition-all active:scale-95" data-t="btn_book_now">BOOK NOW</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Destination Gallery -->
+<section class="py-24 bg-surface-container-low reveal" id="gallery">
+<div class="max-w-7xl mx-auto px-4 md:px-12">
+<h2 class="font-display text-5xl text-center mb-16 text-on-surface" data-t="gallery_title">DESTINATION GALLERY</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-[600px]">
+<div class="col-span-2 row-span-2 rounded-2xl overflow-hidden relative group">
+<img alt="Kitchen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVuNsCvE5Tk39EE-8yuoz9iMMilsmIIbhYyoHdKE3JJSqGNU_24s1JZ5AiZslWpo8Ncq2JBoBm3UiGb4MCt-V4IEC3Y4FjEpYXbxpoVdueekTi0Gctoa9ihocy0XoLS_gdFlxmA7Cs1NP6DNoQjBj1VhTEdL7xx6klwZMMW5rcnwzAIhvSb5A223ZCM3kfbBFt_dVWA9pJcSt-EDwWbgHdEY-i1dJDCwTBs9Y27gctZmaSr3hyPCmoo8ii8QzxBMU5Bg-h795tRQ-J"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+<p class="font-display text-3xl text-primary tracking-widest" data-t="gallery_cap1">THE ENGINE ROOM</p>
+</div>
+</div>
+<div class="rounded-2xl overflow-hidden">
+<img alt="Fries" class="w-full h-full object-cover hover:scale-110 transition-duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdPrKsbuTt6mgvc5kLNiK8GnmeqA5mT26G8T6ydg2ePpYKaGuSd5VJ7pPfNbcnHEFu2g69a2NC6br5b2F7Tws_opE4Fyqmtzape40jEBUGKRDIy6v9QbpH_i_5BEaAmGiEbkyDx-wdJvllj5Qj4exaCTMvtHSXBOAbzUFiyAL7Vz1nhEAolX9vgcyzVVywf5OZITNuPRJhGKcsaNeho78gg8bP5KyTRZlleQjtfKJWo_VwN3MdMmHmoArqte2lHe7hGDQ6mzEQPe8V"/>
+</div>
+<div class="rounded-2xl overflow-hidden">
+<img alt="Shake" class="w-full h-full object-cover hover:scale-110 transition-duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF9UQR5N-Kb0c6PYtJUYu-KcXWPZCv3oQ2hNrIzII7uKfoWtolhvFLxaPuFORoxeww4lfNAAu2_YB8FkpvvpLUEvoc4jtdQVIgVMC7_6MLbOSpMQJiM1UThlHYn_pPbnZAupX7PqXE783Nx4_wzgIeYN6gYSrytidYFhEo3T7yRzwdxwyGkub6X8sgxVzjwcZy5Ns4O4w1gy03nf3DUz9MiYFqRdp9nEq9VeXu2JcsuJsZY94vdfJqvcHJqJCA1oeKj1rvy8SMjnou"/>
+</div>
+<div class="col-span-2 rounded-2xl overflow-hidden relative group">
+<img alt="Atmosphere" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0twYd8QLncX_eKUZxk2ihLtnz90wR-0zkZNBLvdicLE4t9d2eUcmmLvH78cIIw4u60SIKkvKffLJJEK7RBk2fPJ_S43XQM_6uaEffin7WsqArp2NdXzZEdfMZZglD6CKseDWOn3UPXMz1ZSiM0zxlqZo4IimAMHuQF4-WC0Exkw1UvVWw9f5KxIvNGoAJ8X2zkRkQjOLmg6mq7jEbz1N6MJ-YN8KsEFF_4gMIodB7X8b8-QCT1S3GLPXAEF27L13jlgPbcBv8BbmM"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Story -->
+<section class="py-24 px-4 md:px-12 max-w-5xl mx-auto reveal" id="story">
+<div class="bg-surface-container p-8 md:p-16 rounded-3xl border border-outline-variant relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<h2 class="font-display text-5xl text-secondary mb-8 uppercase" data-t="story_title">FORGED IN FIRE</h2>
+<p class="text-body-lg text-on-surface mb-6 leading-relaxed" data-t="story_p1">
+                    Sizzle &amp; Grain isn't just a restaurant; it's an industrial laboratory for the senses. Born from the grit of the city, we believe that the perfect burger is a feat of engineering.
+                </p>
+<p class="text-on-surface-variant leading-relaxed" data-t="story_p2">
+                    Every patty is smashed at exactly 400°F, every grain selected for structural integrity, and every flavor curated for high-velocity impact. We don't just cook—we execute.
+                </p>
+</div>
+</div>
+</section>
+<!-- Reviews -->
+<section class="bg-surface-container py-24 reveal">
+<div class="max-w-7xl mx-auto px-4 md:px-12">
+<h2 class="font-display text-5xl text-primary text-center mb-16 uppercase" data-t="reviews_title">THE STREETS SAY</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container-high p-10 rounded-2xl border-l-4 border-primary">
+<div class="flex text-secondary mb-6"><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span></div>
+<p class="text-lg italic mb-8" data-t="rev1_text">"The crust on that smashed patty is legendary. Captured lightning in a bun. Best delivery experience in the city."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest"></div>
+<div><p class="font-bold text-sm">ARAM K.</p><p class="text-[10px] text-on-surface-variant uppercase">FOOD CRITIC</p></div>
+</div>
+</div>
+<div class="bg-surface-container-high p-10 rounded-2xl border-l-4 border-secondary">
+<div class="flex text-secondary mb-6"><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined">star_half</span></div>
+<p class="text-lg italic mb-8" data-t="rev2_text">"Grain Master is a game changer. Tactical precision in every bite without the typical grease-fest."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest"></div>
+<div><p class="font-bold text-sm">ELENA V.</p><p class="text-[10px] text-on-surface-variant uppercase">LIFESTYLE BLOGGER</p></div>
+</div>
+</div>
+<div class="bg-surface-container-high p-10 rounded-2xl border-l-4 border-primary">
+<div class="flex text-secondary mb-6"><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span><span class="material-symbols-outlined fill-1">star</span></div>
+<p class="text-lg italic mb-8" data-t="rev3_text">"Truffle Ember Pass is worth every penny. The smoke aroma alone is an experience. The new standard."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest"></div>
+<div><p class="font-bold text-sm">MARK S.</p><p class="text-[10px] text-on-surface-variant uppercase">TECH FOUNDER</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Form -->
+<section class="py-24 px-4 md:px-12 max-w-4xl mx-auto reveal" id="contact">
+<h2 class="font-display text-5xl text-on-surface text-center mb-12 uppercase" data-t="contact_title">CONTACT TERMINAL</h2>
+<form class="space-y-6" id="contact-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-secondary uppercase tracking-widest" data-t="form_name">AGENT NAME</label>
+<input class="w-full bg-surface-container border-outline-variant rounded-xl text-on-surface py-3 px-4 focus:ring-primary focus:border-primary" placeholder="Full name" required="" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-secondary uppercase tracking-widest" data-t="form_email">COMMS CHANNEL</label>
+<input class="w-full bg-surface-container border-outline-variant rounded-xl text-on-surface py-3 px-4 focus:ring-primary focus:border-primary" placeholder="Email address" required="" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-secondary uppercase tracking-widest" data-t="form_message">TRANSMISSION</label>
+<textarea class="w-full bg-surface-container border-outline-variant rounded-xl text-on-surface py-3 px-4 focus:ring-primary focus:border-primary" placeholder="Your message..." required="" rows="4"></textarea>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-xl font-display text-2xl tracking-widest hover:shadow-[0_0_20px_rgba(255,85,67,0.4)] transition-all active:scale-[0.98]" data-t="btn_send" type="submit">SEND TRANSMISSION</button>
+</form>
+</section>
+</main>
+<footer class="bg-surface-container-lowest border-t border-outline-variant pt-24 pb-8">
+<div class="max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16">
+<div>
+<h2 class="font-display text-4xl text-primary mb-6 tracking-widest">SIZZLE &amp; GRAIN</h2>
+<p class="text-on-surface-variant max-w-sm mb-8 leading-relaxed" data-t="footer_desc">
+                Forging high-velocity flavor in the heart of the city. Smashed with intensity, stacked with purpose.
+            </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary transition-all group" href="#"><span class="material-symbols-outlined text-sm group-hover:text-on-primary">public</span></a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary transition-all group" href="#"><span class="material-symbols-outlined text-sm group-hover:text-on-primary">share</span></a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<h4 class="text-[10px] font-bold text-on-surface uppercase mb-6 tracking-[0.2em]" data-t="footer_quick">Quick Terminal</h4>
+<nav class="flex flex-col gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Travel Guide</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Terms of Boarding</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Privacy Pass</a>
+</nav>
+</div>
+<div>
+<h4 class="text-[10px] font-bold text-on-surface uppercase mb-6 tracking-[0.2em]" data-t="footer_lang">Language</h4>
+<div class="flex flex-col gap-4">
+<button class="lang-link text-left text-primary text-sm font-bold" data-lang="en">ENGLISH (US)</button>
+<button class="lang-link text-left text-on-surface-variant hover:text-primary transition-colors text-sm" data-lang="ru">РУССКИЙ</button>
+<button class="lang-link text-left text-on-surface-variant hover:text-primary transition-colors text-sm" data-lang="hy">ՀԱՅԵՐԵՆ</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-24 pt-8 border-t border-outline-variant text-center">
+<p class="text-[10px] text-on-surface-variant tracking-[0.3em]" data-t="copyright">© 2024 SIZZLE &amp; GRAIN. ALL ENTRÉES READY FOR TAKEOFF.</p>
+</div>
+</footer>
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-50 group hover:shadow-primary/40">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</button>
+<script>
+    const translations = {
+        en: {
+            nav_home: "HOME", nav_tours: "TOURS", nav_gallery: "GALLERY", nav_story: "STORY",
+            btn_book_tour: "BOOK TOUR", hero_title_1: "SMASHED.", hero_title_2: "STACKED.", hero_title_3: "SERVED.",
+            hero_sub: "Experience high-velocity intensity. Crafted for the flavor-conscious, delivered with industrial precision.",
+            label_craving: "Select Your Craving", opt_signature: "Signature Stacks", opt_sides: "Smokey Sides", opt_grains: "Grains & Bowls",
+            label_mission: "Mission Type", btn_delivery: "DELIVERY", btn_pickup: "PICKUP", label_window: "Time Window",
+            btn_initiate: "INITIATE FLAVOR", tours_title: "Signature Burger Tours", tours_sub: "Curated expeditions through the heart of the grill. Choose your itinerary.",
+            label_itineraries: "3 LIVE EXPEDITIONS", tour1_name: "THE OG EXPEDITION", tour1_desc: "Double 3.5oz wagyu patties, aged reserve cheddar, secret grain reduction, artisan pickles on toasted brioche.",
+            tour2_name: "GRAIN MASTER TOUR", tour2_desc: "Ancient grain bun, charred balsamic-infused sweet onions, cave-aged swiss melt, fresh baby arugula.",
+            tour3_name: "TRUFFLE EMBER PASS", tour3_desc: "Black winter truffle aioli, sautéed wild mushrooms, hickory-smoked provolone, finished with ember dust.",
+            btn_book_now: "BOOK NOW", gallery_title: "DESTINATION GALLERY", gallery_cap1: "THE ENGINE ROOM",
+            story_title: "FORGED IN FIRE", story_p1: "Sizzle & Grain isn't just a restaurant; it's an industrial laboratory for the senses. Born from the grit of the city, we believe that the perfect burger is a feat of engineering.",
+            story_p2: "Every patty is smashed at exactly 400°F, every grain selected for structural integrity, and every flavor curated for high-velocity impact.",
+            reviews_title: "THE STREETS SAY", rev1_text: "\"The crust on that smashed patty is legendary. Captured lightning in a bun. Best delivery experience in the city.\"",
+            rev2_text: "\"Grain Master is a game changer. Tactical precision in every bite without the typical grease-fest.\"",
+            rev3_text: "\"Truffle Ember Pass is worth every penny. The smoke aroma alone is an experience. The new standard.\"",
+            contact_title: "CONTACT TERMINAL", form_name: "AGENT NAME", form_email: "COMMS CHANNEL", form_message: "TRANSMISSION", btn_send: "SEND TRANSMISSION",
+            footer_desc: "Forging high-velocity flavor in the heart of the city. Smashed with intensity, stacked with purpose.",
+            footer_quick: "Quick Terminal", footer_lang: "Language", copyright: "© 2024 SIZZLE & GRAIN. ALL ENTRÉES READY FOR TAKEOFF."
+        },
+        ru: {
+            nav_home: "ГЛАВНАЯ", nav_tours: "ТУРЫ", nav_gallery: "ГАЛЕРЕЯ", nav_story: "ИСТОРИЯ",
+            btn_book_tour: "ЗАКАЗАТЬ", hero_title_1: "СМЯТ.", hero_title_2: "СЛОЖЕН.", hero_title_3: "ПОДАН.",
+            hero_sub: "Почувствуйте интенсивность высокой скорости. Создано для ценителей вкуса с промышленной точностью.",
+            label_craving: "Выберите желание", opt_signature: "Фирменные Стэки", opt_sides: "Копченые гарниры", opt_grains: "Зерновые и Боулы",
+            label_mission: "Тип миссии", btn_delivery: "ДОСТАВКА", btn_pickup: "САМОВЫВОЗ", label_window: "Окно времени",
+            btn_initiate: "ЗАПУСТИТЬ ВКУС", tours_title: "Авторские Бургер-Туры", tours_sub: "Кураторские экспедиции в самое сердце гриля. Выберите маршрут.",
+            label_itineraries: "3 АКТИВНЫХ МАРШРУТА", tour1_name: "ЭКСПЕДИЦИЯ OG", tour1_desc: "Две котлеты вагю по 100г, выдержанный чеддер, секретный соус Grain, ремесленные огурчики.",
+            tour2_name: "ТУР GRAIN MASTER", tour2_desc: "Булочка из древних злаков, карамелизованный лук в бальзамике, швейцарский сыр, свежая руккола.",
+            tour3_name: "TRUFFLE EMBER PASS", tour3_desc: "Айоли с черным трюфелем, дикие грибы, копченый проволоне, отделка угольной пылью.",
+            btn_book_now: "ЗАКАЗАТЬ", gallery_title: "ГАЛЕРЕЯ НАПРАВЛЕНИЙ", gallery_cap1: "МАШИННЫЙ ЗАЛ",
+            story_title: "ЗАКАЛЕНО В ОГНЕ", story_p1: "Sizzle & Grain — это не просто ресторан; это промышленная лаборатория чувств. Рожденный в ритме города, мы верим, что бургер — это шедевр инженерии.",
+            story_p2: "Каждая котлета жарится при 200°C, каждое зерно выбрано для прочности, каждый вкус создан для удара.",
+            reviews_title: "ГОЛОС УЛИЦ", rev1_text: "\"Корочка на этой котлете легендарна. Словно молния в булке. Лучшая доставка в городе.\"",
+            rev2_text: "\"Grain Master меняет правила игры. Тактическая точность в каждом укусе без лишнего жира.\"",
+            rev3_text: "\"Truffle Ember стоит каждого цента. Один аромат дыма — это уже опыт. Новый стандарт.\"",
+            contact_title: "ТЕРМИНАЛ СВЯЗИ", form_name: "ИМЯ АГЕНТА", form_email: "КАНАЛ СВЯЗИ", form_message: "ПЕРЕДАЧА", btn_send: "ОТПРАВИТЬ СООБЩЕНИЕ",
+            footer_desc: "Создаем высокоскоростной вкус в самом сердце города. Смято с интенсивностью, сложено со смыслом.",
+            footer_quick: "Быстрый доступ", footer_lang: "Язык", copyright: "© 2024 SIZZLE & GRAIN. ВСЕ БЛЮДА ГОТОВЫ К ВЗЛЕТУ."
+        },
+        hy: {
+            nav_home: "ԳԼԽԱՎՈՐ", nav_tours: "ՏՈՒՐԵՐ", nav_gallery: "ՊԱՏԿԵՐԱՍՐԱՀ", nav_story: "ՊԱՏՄՈՒԹՅՈՒՆ",
+            btn_book_tour: "ԱՄՐԱԳՐԵԼ", hero_title_1: "ՋԱՐԴԱԾ.", hero_title_2: "ՇԱՐՎԱԾ.", hero_title_3: "ՄԱՏՈՒՑՎԱԾ.",
+            hero_sub: "Զգացեք բարձր արագության ինտենսիվությունը: Ստեղծված համի սիրահարների համար՝ արդյունաբերական ճշգրտությամբ:",
+            label_craving: "Ընտրեք Ձեր ցանկությունը", opt_signature: "Ֆիրմային Սթեքեր", opt_sides: "Ծխեցված կողմնակի ուտեստներ", opt_grains: "Հատիկավորներ",
+            label_mission: "Առաքելության տեսակը", btn_delivery: "ԱՌԱՔՈՒՄ", btn_pickup: "ՎԵՐՑՆԵԼ ՏԵՂՈՒՄ", label_window: "Ժամային պատուհան",
+            btn_initiate: "ԳՈՐԾԱՐԿԵԼ ՀԱՄԸ", tours_title: "Բուրգերային Տուրեր", tours_sub: "Համադրված արշավներ գրիլի սրտում: Ընտրեք Ձեր երթուղին:",
+            label_itineraries: "3 ԱԿՏԻՎ ԵՐԹՈՒՂԻ", tour1_name: "OG ԱՐՇԱՎ", tour1_desc: "Երկու 100գ վագյու մսով կոտլետներ, հնեցված չեդեր, Grain գաղտնի սոուս, արհեստագործական վարունգ:",
+            tour2_name: "GRAIN MASTER ՏՈՒՐ", tour2_desc: "Հնագույն հատիկավոր հաց, բալզամիկով սոխ, շվեյցարական պանիր, թարմ ռուկոլա:",
+            tour3_name: "TRUFFLE EMBER PASS", tour3_desc: "Սև տրյուֆելով այոլի, վայրի սնկեր, ծխեցված պրովոլոնե պանիր:",
+            btn_book_now: "ԱՄՐԱԳՐԵԼ", gallery_title: "ՈՒՂՂՈՒԹՅՈՒՆՆԵՐԻ ՍՐԱՀ", gallery_cap1: "ՇԱՐԺԻՉՆԵՐԻ ՍՐԱՀ",
+            story_title: "ԿՐԱԿՈՎ ԿՈՓՎԱԾ", story_p1: "Sizzle & Grain-ը պարզապես ռեստորան չէ; այն զգացմունքների արդյունաբերական լաբորատորիա է:",
+            story_p2: "Յուրաքանչյուր կոտլետ տապակվում է ուղիղ 200°C-ում, յուրաքանչյուր հատիկ ընտրված է ամրության համար:",
+            reviews_title: "ՓՈՂՈՑԸ ԽՈՍՈՒՄ Է", rev1_text: "\"Այս կոտլետի կեղևը լեգենդար է: Կարծես կայծակ լինի հացի մեջ: Լավագույն առաքումը քաղաքում:\"",
+            rev2_text: "\"Grain Master-ը փոխում է խաղի կանոնները: Տակտիկական ճշգրտություն ամեն կծում:\"",
+            rev3_text: "\"Truffle Ember-ը արժի ամեն լուման: Միայն ծխի բույրը արդեն փորձառություն է:\"",
+            contact_title: "ԿԱՊԻ ՏԵՐՄԻՆԱԼ", form_name: "ԳՈՐԾԱԿԱԼԻ ԱՆՈՒՆ", form_email: "ԿԱՊԻ ՈՒՂԻ", form_message: "ՀԱՂՈՐԴԱԳՐՈՒԹՅՈՒՆ", btn_send: "ՈՒՂԱՐԿԵԼ",
+            footer_desc: "Ստեղծում ենք բարձր արագության համ քաղաքի սրտում: Ջարդված ինտենսիվությամբ, շարված նպատակով:",
+            footer_quick: "Արագ հղումներ", footer_lang: "Լեզու", copyright: "© 2024 SIZZLE & GRAIN. ԲՈԼՈՐ ՈՒՏԵՍՏՆԵՐԸ ՊԱՏՐԱՍՏ ԵՆ ԹՌԻՉՔԻ:"
+        }
+    };
+
+    function setLanguage(lang) {
+        document.querySelectorAll('[data-t]').forEach(el => {
+            const key = el.getAttribute('data-t');
+            if (translations[lang][key]) el.innerText = translations[lang][key];
+        });
+        
+        // Update language switcher buttons
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if (btn.getAttribute('data-lang') === lang) {
+                btn.classList.add('bg-primary', 'text-on-primary');
+                btn.classList.remove('text-on-surface-variant');
+            } else {
+                btn.classList.remove('bg-primary', 'text-on-primary');
+                btn.classList.add('text-on-surface-variant');
+            }
+        });
+
+        // Update footer lang links
+        document.querySelectorAll('.lang-link').forEach(link => {
+            if (link.getAttribute('data-lang') === lang) link.classList.add('text-primary');
+            else link.classList.remove('text-primary');
+        });
+
+        localStorage.setItem('preferredLang', lang);
+        document.documentElement.lang = lang;
+    }
+
+    // Scroll Reveal Logic
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Language Switcher Events
+    document.querySelectorAll('.lang-btn, .lang-link').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            setLanguage(btn.getAttribute('data-lang'));
+        });
+    });
+
+    // Header interaction on scroll
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+            header.classList.add('glass-carbon', 'h-16');
+            header.classList.remove('h-20');
+        } else {
+            header.classList.remove('glass-carbon', 'h-16');
+            header.classList.add('h-20');
+        }
+    });
+
+    // Form Submission Simulation
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button');
+        const originalText = btn.innerText;
+        btn.innerText = "TRANSMITTING...";
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.innerText = "TRANSMITTED SUCCESSFULLY";
+            btn.classList.replace('bg-primary-container', 'bg-green-600');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.replace('bg-green-600', 'bg-primary-container');
+                btn.disabled = false;
+                e.target.reset();
+            }, 3000);
+        }, 1500);
+    });
+
+    // Initialize
+    const savedLang = localStorage.getItem('preferredLang') || 'en';
+    setLanguage(savedLang);
+</script>
+</body></html>
